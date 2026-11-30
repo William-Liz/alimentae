@@ -6,6 +6,7 @@ import { Cadastro } from './features/auth/cadastro/cadastro';
 import { Perfil } from './features/perfil/perfil';
 import { Empresas } from './features/empresas/empresas';
 import { Ongs } from './features/ongs/ongs';
+import { Lista } from './features/solicitacoes/lista/lista';
 
 import { authGuard } from './core/auth/auth.guard';
 import { empresaGuard } from './core/auth/empresa.guard';
@@ -44,6 +45,12 @@ export const routes: Routes = [
     component: Ongs,
     canActivate: [authGuard, ongGuard],
     title: 'Minha ONG | Alimentaê',
+  },
+  {
+    path: 'solicitacoes',
+    component: Lista,
+    canActivate: [authGuard],
+    title: 'Solicitações | Alimentaê',
   },
   {
     path: '**',

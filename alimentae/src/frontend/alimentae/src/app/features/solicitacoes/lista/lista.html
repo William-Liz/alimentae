@@ -1,0 +1,151 @@
+<main class="solicitacoes-page">
+    <section class="cabecalho">
+
+        <div>
+            <p class="subtitulo">GESTÃO DE SOLICITAÇÕES</p>
+
+            <h1>Solicitações</h1>
+
+            <p class="descricao">
+                Acompanhe suas solicitações e consulte seus respectivos status.
+            </p>
+        </div>
+
+        <button
+        type="button"
+        (click)="carregarSolicitacoes()"
+        [disabled]="carregando()">
+
+        {{carregando() ? 'Atualizando...' : 'Atualizar lista'}}
+
+        </button>
+    </section>
+
+    <section class="resumo-grid">
+
+        <article class="resumo-card">
+            <h3>Total de solicitações</h3>
+            <p>{{ totalSolicitacoes() }}</p>
+        </article>
+
+        <article class="resumo-card">
+            <h3>Pendentes</h3>
+            <p>{{ totalPendentes() }}</p>
+        </article>
+
+        <article class="resumo-card">
+            <h3>Aprovadas</h3>
+            <p>{{ totalAprovadas() }}</p>
+        </article>
+
+        <article class="resumo-card">
+            <h3>Concluídas</h3>
+            <p>{{ totalConcluidas() }}</p>
+        </article>
+
+    </section>
+
+    <section class="lista-card">
+        <div class="lista-cabecalho">
+
+            <div>
+                <h2>Solicitações cadastradas</h2>
+
+                <p>
+                    Consulte suas solicitações e acompanhe seu andamento.
+                </p>
+            </div>
+
+        </div>
+
+        @if (carregando()) {
+
+            <div class="estado-lista">
+                <p>Carregando solicitações...</p>
+            </div>
+
+        } @else if (mensagemErro()) {
+
+            <div class="estado-lista erro">
+
+                <h3>Não foi possível carregar as solicitações</h3>
+
+                <p>{{ mensagemErro() }}</p>
+
+                <button
+                type="button"
+                (click)="carregarSolicitacoes()">
+
+                Tentar Novamente
+
+            </button>
+
+            </div>
+        } @else if (solicitacoes().length === 0) {
+
+            <div class="estado-lista">
+
+                <h3>Nenhuma solicitação encontrada</h3>
+
+                <p>
+                    Ainda não existem solicitações cadastradas.
+                </p>
+            </div>
+        } @else {
+
+            <div class="tabela-responsiva">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Doação</th>
+                            <th>Quantidade</th>
+                            <th>Data</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @for (
+                            solicitacao of solicitacoes();
+                             track solicitacao.id
+                             ) {
+
+                                <tr>
+
+                                    <td>
+                                        #{{ solicitacao.id }}
+                                    </td>
+
+                                    <td>
+                                        Doação #{{ solicitacao.doacaoId }}
+                                    </td>
+
+                                    <td>
+                                        {{ solicitacao.quantidadeSolicitada | number: '1.0-2'}}
+                                    </td>
+
+                                    <td>
+                                        {{ solicitacao.dataSolicitacao | date: 'dd/MM/yyyy HH:mm'}}
+                                    </td>
+
+                                    <td>
+
+                                        <span
+                                            [class]="classeStatus(solicitacao.status)">
+
+                                            {{ rotuloStatus(solicitacao.status) }}
+
+                                        </span>
+                                    </td>
+                                </tr>
+                             }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</main>
