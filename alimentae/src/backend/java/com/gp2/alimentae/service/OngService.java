@@ -144,12 +144,6 @@ public class OngService {
         if (ongExistente.getUsuario() == null
                 || ongExistente.getUsuario().getId() == null
                 || !ongExistente.getUsuario().getId()
-                        .equals(usuarioAutenticado.getId())) {
-
-            throw new AccessDeniedException(
-                    "Você não tem permissão para atualizar esta ONG."
-            );
-        }
                 .equals(usuarioAutenticado.getId())) {
 
             throw new AccessDeniedException(
