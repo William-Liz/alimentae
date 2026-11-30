@@ -9,6 +9,7 @@ import com.gp2.alimentae.exception.BusinessException;
 import com.gp2.alimentae.repository.EmpresaRepository;
 import com.gp2.alimentae.repository.OngRepository;
 import com.gp2.alimentae.repository.UsuarioRepository;
+import com.gp2.alimentae.repository.SolicitacaoRepository;
 
 import jakarta.persistence.EntityNotFoundException;
 
@@ -26,15 +27,18 @@ public class OngService {
     private final OngRepository ongRepository;
     private final UsuarioRepository usuarioRepository;
     private final EmpresaRepository empresaRepository;
+    private final SolicitacaoRepository solicitacaoRepository;
 
     public OngService(
             OngRepository ongRepository,
             UsuarioRepository usuarioRepository,
-            EmpresaRepository empresaRepository) {
+            EmpresaRepository empresaRepository,
+            SolicitacaoRepository solicitacaoRepository) {
 
         this.ongRepository = ongRepository;
         this.usuarioRepository = usuarioRepository;
         this.empresaRepository = empresaRepository;
+        this.solicitacaoRepository = solicitacaoRepository;
     }
 
     @Transactional(readOnly = true)
@@ -102,14 +106,6 @@ public class OngService {
             );
         }
 
-        if (ong.getUsuario() == null
-                || ong.getUsuario().getId() == null) {
-            throw new BusinessException(
-                    HttpStatus.BAD_REQUEST,
-                    "É necessário informar o usuário responsável."
-            );
-        }
-
         ong.setCnpj(cnpj);
 
         // Vincula a ONG ao usuário autenticado
@@ -118,13 +114,17 @@ public class OngService {
         return ongRepository.save(ong);
     }
 
+
     @Transactional
-    public Ong atualizar(Long id, Ong dadosAtualizados, String emailAutenticado) {
+    public Ong atualizar(
+            Long id,
+            Ong dadosAtualizados,
+            String emailAutenticado) {
 
         // Busca a ONG que será atualizada
         Ong ongExistente = buscarPorId(id);
 
-        // Identifica o usuário que está autenticado
+        // Identifica o usuário autenticado pelo JWT
         Usuario usuarioAutenticado = usuarioRepository
                 .findByEmail(emailAutenticado.trim().toLowerCase())
                 .orElseThrow(() ->
@@ -133,24 +133,17 @@ public class OngService {
                                 "Usuário não encontrado."
                         ));
 
+        // Somente usuários do tipo ONG podem atualizar um perfil de ONG
         if (usuarioAutenticado.getTipoUsuario() != TipoUsuario.ONG) {
-            throw new BusinessException(
-                    HttpStatus.BAD_REQUEST,
-                    "O usuário informado não é do tipo ONG."
+            throw new AccessDeniedException(
+                    "Somente usuários do tipo ONG podem atualizar este perfil."
             );
         }
 
-        Long usuarioId = usuarioAutenticado.getId();
-
-        if (ongRepository.findByUsuario_Id(usuarioId).isPresent()
-                || empresaRepository.findByUsuario_Id(usuarioId).isPresent()) {
-            throw new BusinessException(
-                    HttpStatus.CONFLICT,
-                    "Este usuário já possui um perfil institucional.");
-        }
-
-            // Verifica se a ONG pertence ao usuário autenticado
-        if (!ongExistente.getUsuario().getId()
+        // Verifica se a ONG pertence ao usuário autenticado
+        if (ongExistente.getUsuario() == null
+                || ongExistente.getUsuario().getId() == null
+                || !ongExistente.getUsuario().getId()
                 .equals(usuarioAutenticado.getId())) {
 
             throw new AccessDeniedException(
@@ -160,7 +153,8 @@ public class OngService {
 
             // Valida o CNPJ
         if (dadosAtualizados.getCnpj() == null) {
-            throw new IllegalArgumentException(
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
                     "O CNPJ deve ser informado."
             );
         }
@@ -169,14 +163,16 @@ public class OngService {
                 .replaceAll("\\D", "");
 
         if (cnpj.length() != 14) {
-            throw new IllegalArgumentException(
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
                     "O CNPJ deve possuir 14 dígitos."
             );
         }
 
             // Verifica se outra ONG já utiliza esse CNPJ
         if (ongRepository.existsByCnpjAndIdNot(cnpj, id)) {
-            throw new IllegalArgumentException(
+            throw new BusinessException(
+                    HttpStatus.CONFLICT,
                     "Este CNPJ já está cadastrado para outra ONG."
             );
         }
@@ -191,4 +187,63 @@ public class OngService {
         return ongRepository.save(ongExistente);
 
     }
+
+        // Buscar a ONG do usuário autenticado
+    @Transactional(readOnly = true)
+    public Ong buscarMinhaOng(String emailAutenticado) {
+
+        Usuario usuario = usuarioRepository
+                .findByEmail(emailAutenticado.trim().toLowerCase())
+                .orElseThrow(() ->
+                        new BusinessException(
+                                HttpStatus.NOT_FOUND,
+                                "Usuário autenticado não encontrado."
+                        ));
+
+        if (usuario.getTipoUsuario() != TipoUsuario.ONG) {
+            throw new AccessDeniedException(
+                    "Somente usuários do tipo ONG podem acessar esta funcionalidade."
+            );
+        }
+
+        return ongRepository.findByUsuario_Id(usuario.getId())
+                .orElseThrow(() ->
+                        new BusinessException(
+                                HttpStatus.NOT_FOUND,
+                                "Perfil de ONG não encontrado."
+                        ));
+    }
+
+    // Atualizar a ONG do usuário autenticado
+    @Transactional
+    public Ong atualizarMinhaOng(
+            Ong dadosAtualizados,
+            String emailAutenticado) {
+
+        Ong ongExistente = buscarMinhaOng(emailAutenticado);
+
+        return atualizar(
+                ongExistente.getId(),
+                dadosAtualizados,
+                emailAutenticado
+        );
+    }
+
+    // Excluir a ONG do usuário autenticado
+    @Transactional
+    public void excluirMinhaOng(String emailAutenticado) {
+
+        Ong ong = buscarMinhaOng(emailAutenticado);
+
+        if (solicitacaoRepository.existsByOng_Id(ong.getId())) {
+            throw new BusinessException(
+                    HttpStatus.CONFLICT,
+                    "Não é possível excluir esta ONG porque existem solicitações vinculadas."
+            );
+        }
+
+        ongRepository.delete(ong);
+    }
+
 }
+
