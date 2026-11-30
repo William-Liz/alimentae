@@ -144,6 +144,12 @@ public class OngService {
         if (ongExistente.getUsuario() == null
                 || ongExistente.getUsuario().getId() == null
                 || !ongExistente.getUsuario().getId()
+                        .equals(usuarioAutenticado.getId())) {
+
+            throw new AccessDeniedException(
+                    "Você não tem permissão para atualizar esta ONG."
+            );
+        }
                 .equals(usuarioAutenticado.getId())) {
 
             throw new AccessDeniedException(
@@ -151,7 +157,7 @@ public class OngService {
             );
         }
 
-        // Valida o CNPJ
+            // Valida o CNPJ
         if (dadosAtualizados.getCnpj() == null) {
             throw new BusinessException(
                     HttpStatus.BAD_REQUEST,
@@ -169,7 +175,7 @@ public class OngService {
             );
         }
 
-        // Verifica se outra ONG já utiliza esse CNPJ
+            // Verifica se outra ONG já utiliza esse CNPJ
         if (ongRepository.existsByCnpjAndIdNot(cnpj, id)) {
             throw new BusinessException(
                     HttpStatus.CONFLICT,
@@ -185,10 +191,10 @@ public class OngService {
         ongExistente.setTelefone(dadosAtualizados.getTelefone());
 
         return ongRepository.save(ongExistente);
+
     }
 
-
-    // Buscar a ONG do usuário autenticado
+        // Buscar a ONG do usuário autenticado
     @Transactional(readOnly = true)
     public Ong buscarMinhaOng(String emailAutenticado) {
 
@@ -246,3 +252,4 @@ public class OngService {
     }
 
 }
+
