@@ -3,6 +3,7 @@ package com.gp2.alimentae.controller;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.gp2.alimentae.entity.Empresa;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,7 +21,7 @@ import com.gp2.alimentae.entity.Doacao;
 import com.gp2.alimentae.service.DoacaoService;
 
 @RestController
-@RequestMapping("Api/doacao")
+@RequestMapping("api/doacao")
 public class DoacaoController {
 
 	private final DoacaoService doacaoService;
@@ -33,7 +34,17 @@ public class DoacaoController {
 	public ResponseEntity<DoacaoResponseDto> cadastro(@RequestBody DoacaoRequestDto request) {
 		
 		Doacao doacao = new Doacao();
-		
+
+        doacao.setNomeAlimento(request.nomeAlimento());
+        doacao.setDescricao(request.descricao());
+        doacao.setQuantidade(request.quantidade());
+        doacao.setUnidadeMedida(request.unidadeMedida());
+        doacao.setValidade(request.validade());
+
+        Empresa  empresa = new Empresa();
+        empresa.setId(request.empresaId());
+        doacao.setEmpresa(empresa);
+
         Doacao salva = doacaoService.cadastrar(doacao);
 
         return ResponseEntity.status(HttpStatus.CREATED)
