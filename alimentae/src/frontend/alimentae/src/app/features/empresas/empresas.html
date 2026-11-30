@@ -1,44 +1,33 @@
-
 <div class="company-page">
 
-  <header class="page-header">
-    <div class="header-container">
+  <header class="site-header">
 
-      <a
-        class="brand"
-        routerLink="/perfil"
-      >
-        <img
-          src="/images/logo-alimentae.png"
-          alt="Logo Alimentaê"
-        />
-
-        <span>Alimenta<span class="brand-accent">ê</span></span>
-      </a>
-
-      <div class="header-actions">
-        <a routerLink="/perfil">
-          Meu perfil
-        </a>
-
-        <button
-          type="button"
-          class="logout-button"
-          (click)="sair()"
-        >
-          Sair
-        </button>
+    <a class="brand" routerLink="/" aria-label="Alimentaê - Home">
+      <div class="brand-logo">
+        <img src="/images/logo-alimentae.png" alt="Logo Alimentaê" />
       </div>
 
-    </div>
+      <span class="brand-name">
+        Alimenta<span>ê</span>
+      </span>
+    </a>
+
+    <nav class="header-navigation">
+      <a routerLink="/">Home</a>
+      <a href="#footer">Contact</a>
+      <a routerLink="/perfil">Meu perfil</a>
+
+      <button type="button" class="logout-button" (click)="sair()">
+        Sair
+      </button>
+    </nav>
+
   </header>
 
   <main class="company-content">
 
     <div class="page-heading">
-      <span class="eyebrow">
-        ÁREA INSTITUCIONAL
-      </span>
+      <span class="eyebrow">ÁREA INSTITUCIONAL</span>
 
       <h1>Minha empresa</h1>
 
@@ -48,342 +37,276 @@
     </div>
 
     @if (mensagemSucesso()) {
-      <div class="feedback-message feedback-success">
-        {{ mensagemSucesso() }}
-      </div>
+    <div class="feedback-message feedback-success">
+      {{ mensagemSucesso() }}
+    </div>
     }
 
     @if (mensagemErro()) {
-      <div class="feedback-message feedback-error">
-        {{ mensagemErro() }}
-      </div>
+    <div class="feedback-message feedback-error">
+      {{ mensagemErro() }}
+    </div>
     }
 
     @if (estado() === 'carregando') {
 
-      <section class="state-card">
-        <div class="loading-indicator"></div>
+    <section class="state-card">
+      <div class="loading-indicator"></div>
 
-        <p>
-          Carregando informações da empresa...
-        </p>
-      </section>
+      <p>Carregando informações da empresa...</p>
+    </section>
 
     } @else if (estado() === 'erro') {
 
-      <section class="state-card">
-        <div class="empty-icon">
-          <span>!</span>
-        </div>
+    <section class="state-card">
+      <div class="empty-icon">
+        <span>!</span>
+      </div>
 
-        <h2>Não foi possível acessar sua empresa</h2>
+      <h2>Não foi possível acessar sua empresa</h2>
 
-        <p>
-          Verifique sua conexão com o servidor e tente novamente.
-        </p>
+      <p>
+        Verifique sua conexão com o servidor e tente novamente.
+      </p>
 
-        <button
-          type="button"
-          class="primary-button"
-          (click)="carregarEmpresa()"
-        >
-          Tentar novamente
-        </button>
-      </section>
+      <button type="button" class="primary-button" (click)="carregarEmpresa()">
+        Tentar novamente
+      </button>
+    </section>
 
     } @else if (
-      estado() === 'cadastro' ||
-      estado() === 'edicao'
+    estado() === 'cadastro' ||
+    estado() === 'edicao'
     ) {
 
-      <section class="company-card">
+    <section class="company-card">
 
-        <div class="card-heading">
-          <div>
-            <span class="card-eyebrow">
-              {{ estado() === 'cadastro' ? 'NOVO CADASTRO' : 'ATUALIZAÇÃO' }}
-            </span>
+      <div class="card-heading">
+        <div>
+          <span class="card-eyebrow">
+            {{ estado() === 'cadastro' ? 'NOVO CADASTRO' : 'ATUALIZAÇÃO' }}
+          </span>
 
-            <h2>
-              {{ estado() === 'cadastro' ? 'Cadastre sua empresa' : 'Editar informações' }}
-            </h2>
+          <h2>
+            {{ estado() === 'cadastro'
+            ? 'Cadastre sua empresa'
+            : 'Editar informações' }}
+          </h2>
 
-            <p>
-              Informe os dados institucionais da sua empresa.
-            </p>
-          </div>
-
-          <div class="card-icon">
-            <span>+</span>
-          </div>
+          <p>
+            Informe os dados institucionais da sua empresa.
+          </p>
         </div>
 
-        <form
-          [formGroup]="formulario"
-          (ngSubmit)="salvar()"
-        >
+        <div class="card-icon">
+          <span>+</span>
+        </div>
+      </div>
 
-          <div class="form-group">
-            <label for="nomeFantasia">
-              Nome fantasia
-            </label>
+      <form [formGroup]="formulario" (ngSubmit)="salvar()">
 
-            <input
-              id="nomeFantasia"
-              type="text"
-              formControlName="nomeFantasia"
-              placeholder="Nome da sua empresa"
-              maxlength="150"
-              autocomplete="organization"
-            />
+        <div class="form-group">
+          <label for="nomeFantasia">Nome fantasia</label>
 
-            @if (
-              formulario.controls.nomeFantasia.touched &&
-              formulario.controls.nomeFantasia.hasError('required')
-            ) {
-              <span class="field-error">
-                Informe o nome fantasia.
-              </span>
-            }
+          <input id="nomeFantasia" type="text" formControlName="nomeFantasia" placeholder="Nome da sua empresa"
+            maxlength="150" autocomplete="organization" />
 
-            @if (
-              formulario.controls.nomeFantasia.touched &&
-              formulario.controls.nomeFantasia.hasError('maxlength')
-            ) {
-              <span class="field-error">
-                O nome deve ter no máximo 150 caracteres.
-              </span>
-            }
-          </div>
+          @if (
+          formulario.controls.nomeFantasia.touched &&
+          formulario.controls.nomeFantasia.hasError('required')
+          ) {
+          <span class="field-error">
+            Informe o nome fantasia.
+          </span>
+          }
 
-          <div class="form-group">
-            <label for="cnpj">
-              CNPJ
-            </label>
+          @if (
+          formulario.controls.nomeFantasia.touched &&
+          formulario.controls.nomeFantasia.hasError('maxlength')
+          ) {
+          <span class="field-error">
+            O nome deve ter no máximo 150 caracteres.
+          </span>
+          }
+        </div>
 
-            <input
-              id="cnpj"
-              type="text"
-              formControlName="cnpj"
-              placeholder="00.000.000/0000-00"
-              maxlength="18"
-              inputmode="numeric"
-            />
+        <div class="form-group">
+          <label for="cnpj">CNPJ</label>
 
-            @if (
-              formulario.controls.cnpj.touched &&
-              formulario.controls.cnpj.hasError('required')
-            ) {
-              <span class="field-error">
-                Informe o CNPJ.
-              </span>
-            }
+          <input id="cnpj" type="text" formControlName="cnpj" placeholder="00.000.000/0000-00" maxlength="18"
+            inputmode="numeric" />
 
-            @if (
-              formulario.controls.cnpj.touched &&
-              formulario.controls.cnpj.hasError('cnpjInvalido')
-            ) {
-              <span class="field-error">
-                O CNPJ deve possuir 14 números.
-              </span>
-            }
+          @if (
+          formulario.controls.cnpj.touched &&
+          formulario.controls.cnpj.hasError('required')
+          ) {
+          <span class="field-error">
+            Informe o CNPJ.
+          </span>
+          }
 
-            <span class="field-hint">
-              Digite os 14 números do CNPJ, com ou sem pontuação.
-            </span>
-          </div>
+          @if (
+          formulario.controls.cnpj.touched &&
+          formulario.controls.cnpj.hasError('cnpjInvalido')
+          ) {
+          <span class="field-error">
+            O CNPJ deve possuir 14 números.
+          </span>
+          }
 
-          <div class="form-group">
-            <label for="endereco">
-              Endereço
-            </label>
-
-            <input
-              id="endereco"
-              type="text"
-              formControlName="endereco"
-              placeholder="Rua, número, bairro, cidade e estado"
-              maxlength="255"
-              autocomplete="street-address"
-            />
-
-            @if (
-              formulario.controls.endereco.touched &&
-              formulario.controls.endereco.hasError('required')
-            ) {
-              <span class="field-error">
-                Informe o endereço da empresa.
-              </span>
-            }
-          </div>
-
-          <div class="form-group">
-            <label for="telefone">
-              Telefone
-            </label>
-
-            <input
-              id="telefone"
-              type="tel"
-              formControlName="telefone"
-              placeholder="(00) 00000-0000"
-              maxlength="20"
-              autocomplete="tel"
-            />
-
-            @if (
-              formulario.controls.telefone.touched &&
-              formulario.controls.telefone.hasError('required')
-            ) {
-              <span class="field-error">
-                Informe o telefone.
-              </span>
-            }
-          </div>
-
-          <div class="form-actions">
-
-            @if (empresa()) {
-              <button
-                type="button"
-                class="secondary-button"
-                (click)="cancelar()"
-                [disabled]="carregando()"
-              >
-                Cancelar
-              </button>
-            }
-
-            <button
-              type="submit"
-              class="primary-button"
-              [disabled]="carregando()"
-            >
-              {{
-                carregando()
-                  ? 'Salvando...'
-                  : estado() === 'cadastro'
-                    ? 'Cadastrar empresa'
-                    : 'Salvar alterações'
-              }}
-            </button>
-
-          </div>
-
-        </form>
-
-      </section>
-
-    } @else if (empresa(); as dados) {
-
-      <section class="company-card">
-
-        <div class="card-heading company-heading">
-          <div>
-            <span class="card-eyebrow">
-              PERFIL INSTITUCIONAL
-            </span>
-
-            <h2>{{ dados.nomeFantasia }}</h2>
-
-            <p>
-              Informações da empresa cadastrada.
-            </p>
-          </div>
-
-          <span class="status-badge">
-            Cadastro realizado
+          <span class="field-hint">
+            Digite os 14 números do CNPJ, com ou sem pontuação.
           </span>
         </div>
 
-        <div class="divider"></div>
+        <div class="form-group">
+          <label for="endereco">Endereço</label>
 
-        <div class="information-section">
+          <input id="endereco" type="text" formControlName="endereco" placeholder="Rua, número, bairro, cidade e estado"
+            maxlength="255" autocomplete="street-address" />
 
-          <h3>Dados da empresa</h3>
+          @if (
+          formulario.controls.endereco.touched &&
+          formulario.controls.endereco.hasError('required')
+          ) {
+          <span class="field-error">
+            Informe o endereço da empresa.
+          </span>
+          }
+        </div>
 
-          <div class="information-grid">
+        <div class="form-group">
+          <label for="telefone">Telefone</label>
 
-            <div class="information-item">
-              <span class="information-label">
-                Nome fantasia
-              </span>
+          <input id="telefone" type="tel" formControlName="telefone" placeholder="(00) 00000-0000" maxlength="20"
+            autocomplete="tel" />
 
-              <span class="information-value">
-                {{ dados.nomeFantasia }}
-              </span>
-            </div>
+          @if (
+          formulario.controls.telefone.touched &&
+          formulario.controls.telefone.hasError('required')
+          ) {
+          <span class="field-error">
+            Informe o telefone.
+          </span>
+          }
+        </div>
 
-            <div class="information-item">
-              <span class="information-label">
-                CNPJ
-              </span>
+        <div class="form-actions">
 
-              <span class="information-value">
-                {{ dados.cnpj }}
-              </span>
-            </div>
+          @if (empresa()) {
+          <button type="button" class="secondary-button" (click)="cancelar()" [disabled]="carregando()">
+            Cancelar
+          </button>
+          }
 
-            <div class="information-item">
-              <span class="information-label">
-                Endereço
-              </span>
-
-              <span class="information-value">
-                {{ dados.endereco }}
-              </span>
-            </div>
-
-            <div class="information-item">
-              <span class="information-label">
-                Telefone
-              </span>
-
-              <span class="information-value">
-                {{ dados.telefone }}
-              </span>
-            </div>
-
-          </div>
+          <button type="submit" class="primary-button" [disabled]="carregando()">
+            {{
+            carregando()
+            ? 'Salvando...'
+            : estado() === 'cadastro'
+            ? 'Cadastrar empresa'
+            : 'Salvar alterações'
+            }}
+          </button>
 
         </div>
 
-        <div class="divider"></div>
+      </form>
 
-        <div class="card-footer">
+    </section>
+
+    } @else if (empresa(); as dados) {
+
+    <section class="company-card">
+
+      <div class="card-heading company-heading">
+        <div>
+          <span class="card-eyebrow">
+            PERFIL INSTITUCIONAL
+          </span>
+
+          <h2>{{ dados.nomeFantasia }}</h2>
 
           <p>
-            Você pode atualizar ou excluir os dados da sua empresa.
+            Informações da empresa cadastrada.
           </p>
+        </div>
 
-          <div class="form-actions">
+        <span class="status-badge">
+          Cadastro realizado
+        </span>
+      </div>
 
-            <button
-              type="button"
-              class="danger-button"
-              (click)="excluir()"
-              [disabled]="carregando()"
-            >
-              Excluir empresa
-            </button>
+      <div class="divider"></div>
 
-            <button
-              type="button"
-              class="primary-button"
-              (click)="editar()"
-              [disabled]="carregando()"
-            >
-              Editar informações
-            </button>
+      <div class="information-section">
 
+        <h3>Dados da empresa</h3>
+
+        <div class="information-grid">
+
+          <div class="information-item">
+            <span class="information-label">Nome fantasia</span>
+            <span class="information-value">
+              {{ dados.nomeFantasia }}
+            </span>
+          </div>
+
+          <div class="information-item">
+            <span class="information-label">CNPJ</span>
+            <span class="information-value">
+              {{ dados.cnpj }}
+            </span>
+          </div>
+
+          <div class="information-item">
+            <span class="information-label">Endereço</span>
+            <span class="information-value">
+              {{ dados.endereco }}
+            </span>
+          </div>
+
+          <div class="information-item">
+            <span class="information-label">Telefone</span>
+            <span class="information-value">
+              {{ dados.telefone }}
+            </span>
           </div>
 
         </div>
 
-      </section>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="card-footer">
+
+        <p>
+          Você pode atualizar ou excluir os dados da sua empresa.
+        </p>
+
+        <div class="form-actions">
+
+          <button type="button" class="danger-button" (click)="excluir()" [disabled]="carregando()">
+            Excluir empresa
+          </button>
+
+          <button type="button" class="primary-button" (click)="editar()" [disabled]="carregando()">
+            Editar informações
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
 
     }
 
   </main>
+
+  <footer class="site-footer" id="footer">
+    <p>© 2026 Alimentaê. Todos os direitos reservados.</p>
+  </footer>
 
 </div>

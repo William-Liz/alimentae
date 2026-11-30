@@ -1,176 +1,121 @@
-
 <div class="auth-page">
 
-  <section class="brand-panel">
-    <div class="brand-content">
-
-      <img
-        class="brand-logo"
-        src="/images/logo-alimentae.png"
-        alt="Logo Alimentaê"
-      />
-
-      <h1>Alimentaê</h1>
-
-      <p class="brand-slogan">
-        Alimentando o amanhã,
-        a solidariedade ganha o sabor.
-      </p>
-
-      <div class="brand-decoration">
-        <span></span>
-        <span></span>
-        <span></span>
+  <header class="site-header">
+    <a class="brand" routerLink="/" aria-label="Alimentaê - Home">
+      <div class="brand-logo">
+        <img src="/images/logo-alimentae.png" alt="Logo Alimentaê">
       </div>
 
-      <p class="brand-description">
-        Conectando empresas e organizações sociais
-        para construir um futuro melhor.
-      </p>
+      <span class="brand-name">Alimenta<span>ê</span></span>
+    </a>
 
-    </div>
-  </section>
+    <nav class="header-navigation">
+      <a routerLink="/">Home</a>
+      <a href="#footer">Contact</a>
+    </nav>
+  </header>
 
-  <section class="form-panel">
-    <div class="form-container">
+  <main class="auth-main">
+    <section class="auth-card">
 
       <div class="form-heading">
-        <span class="form-eyebrow">
-          BEM-VINDO AO ALIMENTAÊ
-        </span>
-
+        <span class="form-eyebrow">BEM-VINDO AO ALIMENTAÊ</span>
         <h2>Entre na sua conta</h2>
-
-        <p>
-          Acesse sua conta para continuar.
-        </p>
+        <p>Acesse sua conta para continuar.</p>
       </div>
 
       @if (token()) {
 
-        <div class="session-card">
-          <h3>Você está conectado!</h3>
+      <div class="session-card">
+        <h3>Você está conectado!</h3>
 
-          <p>
-            Tipo de usuário:
-            <strong>{{ tipoUsuario() }}</strong>
-          </p>
+        <p>
+          Tipo de usuário:
+          <strong>{{ tipoUsuario() }}</strong>
+        </p>
 
-          <button
-            type="button"
-            class="submit-button"
-            (click)="sair()"
-          >
-            Sair da conta
-          </button>
-        </div>
+        <button type="button" class="submit-button" (click)="sair()">
+          Sair da conta
+        </button>
+      </div>
 
       } @else {
 
-        <form
-          [formGroup]="formulario"
-          (ngSubmit)="entrar()"
-        >
+      <form [formGroup]="formulario" (ngSubmit)="entrar()">
 
-          <div class="form-group">
-            <label for="email">
-              E-mail
-            </label>
+        <div class="form-group">
+          <label for="email">E-mail</label>
 
-            <input
-              id="email"
-              type="email"
-              formControlName="email"
-              placeholder="seuemail@exemplo.com"
-              autocomplete="email"
-            />
+          <input id="email" type="email" formControlName="email" placeholder="seuemail@exemplo.com"
+            autocomplete="email" />
 
-            @if (
-              formulario.controls.email.touched &&
-              formulario.controls.email.hasError('required')
-            ) {
-              <span class="field-error">
-                Informe seu e-mail.
-              </span>
-            }
+          @if (
+          formulario.controls.email.touched &&
+          formulario.controls.email.hasError('required')
+          ) {
+          <span class="field-error">
+            Informe seu e-mail.
+          </span>
+          }
 
-            @if (
-              formulario.controls.email.touched &&
-              formulario.controls.email.hasError('email')
-            ) {
-              <span class="field-error">
-                Informe um e-mail válido.
-              </span>
-            }
+          @if (
+          formulario.controls.email.touched &&
+          formulario.controls.email.hasError('email')
+          ) {
+          <span class="field-error">
+            Informe um e-mail válido.
+          </span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+
+          <div class="password-field">
+            <input id="senha" [type]="senhaVisivel() ? 'text' : 'password'" formControlName="senha"
+              placeholder="Digite sua senha" autocomplete="current-password" />
+
+            <button type="button" class="password-toggle" (click)="alternarVisibilidadeSenha()">
+              {{ senhaVisivel() ? 'Ocultar' : 'Mostrar' }}
+            </button>
           </div>
 
-          <div class="form-group">
-            <label for="senha">
-              Senha
-            </label>
+          @if (
+          formulario.controls.senha.touched &&
+          formulario.controls.senha.hasError('required')
+          ) {
+          <span class="field-error">
+            Informe sua senha.
+          </span>
+          }
+        </div>
 
-            <div class="password-field">
-              <input
-                id="senha"
-                [type]="senhaVisivel() ? 'text' : 'password'"
-                formControlName="senha"
-                placeholder="Digite sua senha"
-                autocomplete="current-password"
-              />
+        <button type="submit" class="submit-button" [disabled]="carregando()">
+          {{ carregando() ? 'Entrando...' : 'Entrar' }}
+        </button>
 
-              <button
-                type="button"
-                class="password-toggle"
-                (click)="alternarVisibilidadeSenha()"
-              >
-                {{ senhaVisivel() ? 'Ocultar' : 'Mostrar' }}
-              </button>
-            </div>
-
-            @if (
-              formulario.controls.senha.touched &&
-              formulario.controls.senha.hasError('required')
-            ) {
-              <span class="field-error">
-                Informe sua senha.
-              </span>
-            }
-          </div>
-
-          <button
-            type="submit"
-            class="submit-button"
-            [disabled]="carregando()"
-          >
-            {{ carregando() ? 'Entrando...' : 'Entrar' }}
-          </button>
-
-        </form>
+      </form>
 
       }
 
       @if (mensagem()) {
-        <div
-          class="feedback-message"
-          [class.feedback-error]="tipoMensagem() === 'error'"
-        >
-          {{ mensagem() }}
-        </div>
+      <div class="feedback-message" [class.feedback-error]="tipoMensagem() === 'error'">
+        {{ mensagem() }}
+      </div>
       }
 
       @if (!token()) {
-        <div class="form-footer">
-          <p>
-            Ainda não possui uma conta?
-          </p>
-
-          <a routerLink="/cadastro">
-            Criar uma conta
-          </a>
-        </div>
+      <div class="form-footer">
+        <p>Ainda não possui uma conta?</p>
+        <a routerLink="/cadastro">Criar uma conta</a>
+      </div>
       }
 
-    </div>
-  </section>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <p>© 2026 Alimentaê. Todos os direitos reservados.</p>
+  </footer>
 
 </div>

@@ -1,129 +1,85 @@
-
 <div class="auth-page">
 
-  <section class="brand-panel">
-    <div class="brand-content">
-
-      <img
-        class="brand-logo"
-        src="/images/logo-alimentae.png"
-        alt="Logo Alimentaê"
-      />
-
-      <h1>Alimentaê</h1>
-
-      <p class="brand-slogan">
-        Alimentando o amanhã,
-        a solidariedade ganha o sabor.
-      </p>
-
-      <div class="brand-decoration">
-        <span></span>
-        <span></span>
-        <span></span>
+  <header class="site-header">
+    <a class="brand" routerLink="/" aria-label="Alimentaê - Home">
+      <div class="brand-logo">
+        <img src="/images/logo-alimentae.png" alt="Logo Alimentaê">
       </div>
 
-      <p class="brand-description">
-        Faça parte de uma rede de colaboração
-        que conecta empresas e organizações sociais.
-      </p>
+      <span class="brand-name">Alimenta<span>ê</span></span>
+    </a>
 
-    </div>
-  </section>
+    <nav class="header-navigation">
+      <a routerLink="/">Home</a>
+      <a href="#footer">Contact</a>
+    </nav>
+  </header>
 
-  <section class="form-panel">
-    <div class="form-container">
+  <main class="auth-main auth-main-register">
+    <section class="auth-card register-card">
 
       <div class="form-heading">
-        <span class="form-eyebrow">
-          FAÇA PARTE DA NOSSA REDE
-        </span>
-
+        <span class="form-eyebrow">FAÇA PARTE DA NOSSA REDE</span>
         <h2>Crie sua conta</h2>
-
-        <p>
-          Preencha seus dados para começar.
-        </p>
+        <p>Preencha seus dados para começar.</p>
       </div>
 
-      <form
-        [formGroup]="formulario"
-        (ngSubmit)="cadastrar()"
-      >
+      <form [formGroup]="formulario" (ngSubmit)="cadastrar()">
 
         <div class="form-group">
-          <label for="nome">
-            Nome
-          </label>
+          <label for="nome">Nome</label>
 
-          <input
-            id="nome"
-            type="text"
-            formControlName="nome"
-            placeholder="Nome da empresa ou ONG"
-            autocomplete="organization"
-          />
+          <input id="nome" type="text" formControlName="nome" placeholder="Nome da empresa ou ONG"
+            autocomplete="organization" />
 
           @if (
-            formulario.controls.nome.touched &&
-            formulario.controls.nome.hasError('required')
+          formulario.controls.nome.touched &&
+          formulario.controls.nome.hasError('required')
           ) {
-            <span class="field-error">
-              Informe seu nome.
-            </span>
+          <span class="field-error">
+            Informe seu nome.
+          </span>
           }
 
           @if (
-            formulario.controls.nome.touched &&
-            formulario.controls.nome.hasError('minlength')
+          formulario.controls.nome.touched &&
+          formulario.controls.nome.hasError('minlength')
           ) {
-            <span class="field-error">
-              Informe pelo menos 3 caracteres.
-            </span>
+          <span class="field-error">
+            Informe pelo menos 3 caracteres.
+          </span>
           }
         </div>
 
         <div class="form-group">
-          <label for="email">
-            E-mail
-          </label>
+          <label for="email">E-mail</label>
 
-          <input
-            id="email"
-            type="email"
-            formControlName="email"
-            placeholder="seuemail@exemplo.com"
-            autocomplete="email"
-          />
+          <input id="email" type="email" formControlName="email" placeholder="seuemail@exemplo.com"
+            autocomplete="email" />
 
           @if (
-            formulario.controls.email.touched &&
-            formulario.controls.email.hasError('required')
+          formulario.controls.email.touched &&
+          formulario.controls.email.hasError('required')
           ) {
-            <span class="field-error">
-              Informe seu e-mail.
-            </span>
+          <span class="field-error">
+            Informe seu e-mail.
+          </span>
           }
 
           @if (
-            formulario.controls.email.touched &&
-            formulario.controls.email.hasError('email')
+          formulario.controls.email.touched &&
+          formulario.controls.email.hasError('email')
           ) {
-            <span class="field-error">
-              Informe um e-mail válido.
-            </span>
+          <span class="field-error">
+            Informe um e-mail válido.
+          </span>
           }
         </div>
 
         <div class="form-group">
-          <label for="tipoUsuario">
-            Tipo de conta
-          </label>
+          <label for="tipoUsuario">Tipo de conta</label>
 
-          <select
-            id="tipoUsuario"
-            formControlName="tipoUsuario"
-          >
+          <select id="tipoUsuario" formControlName="tipoUsuario">
             <option value="" disabled>
               Selecione o tipo de conta
             </option>
@@ -138,101 +94,75 @@
           </select>
 
           @if (
-            formulario.controls.tipoUsuario.touched &&
-            formulario.controls.tipoUsuario.hasError('required')
+          formulario.controls.tipoUsuario.touched &&
+          formulario.controls.tipoUsuario.hasError('required')
           ) {
-            <span class="field-error">
-              Selecione o tipo de conta.
-            </span>
+          <span class="field-error">
+            Selecione o tipo de conta.
+          </span>
           }
         </div>
 
         <div class="form-group">
-          <label for="senha">
-            Senha
-          </label>
+          <label for="senha">Senha</label>
 
           <div class="password-field">
-            <input
-              id="senha"
-              [type]="senhaVisivel() ? 'text' : 'password'"
-              formControlName="senha"
-              placeholder="Crie uma senha"
-              autocomplete="new-password"
-            />
+            <input id="senha" [type]="senhaVisivel() ? 'text' : 'password'" formControlName="senha"
+              placeholder="Crie uma senha" autocomplete="new-password" />
 
-            <button
-              type="button"
-              class="password-toggle"
-              (click)="alternarVisibilidadeSenha()"
-            >
+            <button type="button" class="password-toggle" (click)="alternarVisibilidadeSenha()">
               {{ senhaVisivel() ? 'Ocultar' : 'Mostrar' }}
             </button>
           </div>
 
           @if (
-            formulario.controls.senha.touched &&
-            formulario.controls.senha.hasError('required')
+          formulario.controls.senha.touched &&
+          formulario.controls.senha.hasError('required')
           ) {
-            <span class="field-error">
-              Informe uma senha.
-            </span>
+          <span class="field-error">
+            Informe uma senha.
+          </span>
           }
         </div>
 
         <div class="form-group">
-          <label for="confirmarSenha">
-            Confirmar senha
-          </label>
+          <label for="confirmarSenha">Confirmar senha</label>
 
-          <input
-            id="confirmarSenha"
-            [type]="senhaVisivel() ? 'text' : 'password'"
-            formControlName="confirmarSenha"
-            placeholder="Digite a senha novamente"
-            autocomplete="new-password"
-          />
+          <input id="confirmarSenha" [type]="senhaVisivel() ? 'text' : 'password'" formControlName="confirmarSenha"
+            placeholder="Digite a senha novamente" autocomplete="new-password" />
 
           @if (
-            formulario.controls.confirmarSenha.touched &&
-            formulario.controls.confirmarSenha.hasError('required')
+          formulario.controls.confirmarSenha.touched &&
+          formulario.controls.confirmarSenha.hasError('required')
           ) {
-            <span class="field-error">
-              Confirme sua senha.
-            </span>
+          <span class="field-error">
+            Confirme sua senha.
+          </span>
           }
         </div>
 
         @if (mensagem()) {
-          <div
-            class="feedback-message"
-            [class.feedback-error]="tipoMensagem() === 'error'"
-          >
-            {{ mensagem() }}
-          </div>
+        <div class="feedback-message" [class.feedback-error]="tipoMensagem() === 'error'">
+          {{ mensagem() }}
+        </div>
         }
 
-        <button
-          type="submit"
-          class="submit-button"
-          [disabled]="carregando()"
-        >
+        <button type="submit" class="submit-button" [disabled]="carregando()">
           {{ carregando() ? 'Cadastrando...' : 'Criar conta' }}
         </button>
 
       </form>
 
       <div class="form-footer">
-        <p>
-          Já possui uma conta?
-        </p>
-
-        <a routerLink="/login">
-          Entrar
-        </a>
+        <p>Já possui uma conta?</p>
+        <a routerLink="/login">Entrar</a>
       </div>
 
-    </div>
-  </section>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <p>© 2026 Alimentaê. Todos os direitos reservados.</p>
+  </footer>
 
 </div>
