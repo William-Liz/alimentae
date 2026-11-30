@@ -26,7 +26,7 @@ export interface OngResponse {
 })
 export class OngService {
 
-  private apiUrl = 'http://localhost:8080/ongs';
+  private apiUrl = 'http://localhost:8080/api/ongs';
 
   constructor(private http: HttpClient) {}
 
