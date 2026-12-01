@@ -11,5 +11,9 @@ export const doacaoGuard: CanActivateFn = () => {
     return router.createUrlTree(['/login']);
   }
 
+  if (authService.tipoUsuario() !== 'EMPRESA') {
+    return router.createUrlTree(['/perfil']);
+  }
+
   return true;
 };
