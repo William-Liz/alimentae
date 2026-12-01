@@ -1,8 +1,17 @@
 /*Estrutura*/
 .solicitacoes-page {
     min-height: 100vh;
-    padding: 40px;
-    background-color: #fcf8ef;
+    padding: 40px 24px;
+    background-color: var(--color-background);
+}
+
+.solicitacoes-page > .cabecalho,
+.solicitacoes-page > .resumo-grid,
+.solicitacoes-page > .lista-card {
+    width: 100%;
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /*cabeçalho*/
@@ -14,20 +23,20 @@
 }
 
 .subtitulo {
-    color: #518141;
+    color: var(--color-green-secondary);
     font-size: 12px;
     font-weight: bold;
-    letter-spacing: 2;
+    letter-spacing: 2px;
 }
 
 .cabecalho h1 {
-    color: #14594a;
+    color: var(--color-green-primary);
     font-size: 36px;
     margin: 10px 0;
 }
 
 .descricao {
-    color: #707b74;
+    color: var(--color-text-muted);
     font-size: 15px;
 }
 
@@ -36,14 +45,14 @@ button {
     padding: 12px 22px;
     border: none;
     border-radius: 25px;
-    background-color: #14594a;
-    color: #ffffff;
+    background-color: var(--color-green-primary);
+    color: var(--color-surface);
     font-weight: bold;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #518141;
+    background-color: var(--color-green-secondary);
 }
 
 button:disabled {
@@ -61,19 +70,19 @@ button:disabled {
 
 .resumo-card {
     padding: 22px;
-    background-color: #ffffff;
+    background-color: var(--color-surface);
     border: 1px solid #e8e9df;
     border-radius: 14px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
 .resumo-card h3 {
-    color: #68756d;
+    color: var(--color-text-muted);
     font-size: 14px;
 }
 
 .resumo-card p {
-    color: #14594a;
+    color: var(--color-green-primary);
     font-size: 30px;
     font-weight: bold;
     margin-top: 12px;
@@ -82,7 +91,7 @@ button:disabled {
 /*listagem*/
 .lista-card {
     padding: 25px;
-    background-color: #ffffff;
+    background-color: var(--color-surface);
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
@@ -92,12 +101,12 @@ button:disabled {
 }
 
 .lista-cabecalho h2 {
-    color: #14594a;
+    color: var(--color-green-primary);
     margin-bottom: 8px;
 }
 
 .lista-cabecalho p {
-    color: #707b74;
+    color: var(--color-text-muted);
     font-size: 14px;
 }
 
@@ -115,7 +124,7 @@ table {
 
 th {
     padding: 16px;
-    color: #14594a;
+    color: var(--color-green-primary);
     background-color: #f4f6f0;
     font-size: 13px;
 }
@@ -123,7 +132,7 @@ th {
 td {
     padding: 17px 16px;
     border-bottom: 1px solid #eeeeea;
-    color: #424e47;
+    color: var(--color-text);
     font-size: 14px;
 }
 
@@ -169,11 +178,11 @@ tbody tr:hover {
 .estado-lista {
     padding: 45px 20px;
     text-align: center;
-    color: #68756d;
+    color: var(--color-text-muted);
 }
 
 .estado-lista h3 {
-    color: #14594a;
+    color: var(--color-green-primary);
     margin-bottom: 12px;
 }
 

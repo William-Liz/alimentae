@@ -1,0 +1,89 @@
+<main class="cadastro-page">
+
+    <section class="cabecalho">
+
+        <p class="subtitulo">GESTÃO DE SOLICITAÇÕES</p>
+
+        <h1>Nova solicitação</h1>
+
+        <p class="descricao">
+            Escolha uma doação e informe a quantidade que deseja solicitar.
+        </p>
+    </section>
+
+    <section class="formulario-card">
+
+        <h2>Dados da solicitação</h2>
+
+        @if (carregando()) {
+
+            <p>Carregando doações disponíveis...</p>
+        } @else if (doacoes().length === 0) {
+
+            <p>Nenhuma doação disponível no momento.</p>
+
+            @if (mensagemErro()) {
+                <p class="mensagem-erro">{{ mensagemErro() }}</p>
+
+                <button type="button" (click)="carregarDoacoes()">Tentar novamente</button>
+            }
+        } @else {
+
+            <div class="campo">
+
+                <label for="doacao">Selecione uma doação</label>
+
+                <select 
+                     id="doacao"
+                     [value]="doacaoSelecionadaId() ?? ''"
+                     (change)="selecionarDoacao($event)">
+
+                    <option value="">Escolha uma doação</option> 
+
+                    @for (doacao of doacoes(); track doacao.id) {
+
+                        <option [value]="doacao.id">
+
+                            {{ doacao.nomeAlimento }}
+                            - Disponível:
+                            {{ doacao.quantidadeDisponivel }}
+                            {{ doacao.unidadeMedida }}
+
+                        </option>
+                    }
+                    </select>
+            </div>
+
+            <div class="campo">
+
+                <label for="quantidade">Quantidade desejada</label>
+
+                <input 
+                     type="number"
+                     id="quantidade"
+                     min="0.01"
+                     step="any"
+                     placeholder="Informe a quantidade"
+                     [value]="quantidadeSolicitada() ?? ''"
+                     (input)="alterarQuantidade($event)">
+            </div>
+
+            @if (mensagemErro()) {
+                <p class="mensagem-erro">{{ mensagemErro() }}</p>
+            }
+
+            @if (mensagemSucesso()) {
+                <p class="mensagem-sucesso">{{ mensagemSucesso() }}</p>
+            }
+
+            <button 
+                 type="button"
+                 (click)="cadastrar()"
+                 [disabled]="enviando()">
+
+                 {{ enviando() ? 'Enviando...' : 'Enviar solicitação'}}
+
+                 </button>
+        }
+    </section>
+</main>
