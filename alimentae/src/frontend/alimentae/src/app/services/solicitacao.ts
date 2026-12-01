@@ -21,7 +21,7 @@ export interface SolicitacaoResponse {
 })
 export class SolicitacaoService {
 
-  private apiUrl = 'http://localhost:8080/api/solicitacoes';
+  private readonly apiUrl = '/api/solicitacoes';
 
   constructor(private http: HttpClient) {}
 
