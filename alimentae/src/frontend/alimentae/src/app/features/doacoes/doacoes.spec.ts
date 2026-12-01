@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { AuthService } from '../../core/auth/auth.service';
 import { DoacaoResponse } from './doacao.models';
 import { Doacoes } from './doacoes';
 
@@ -129,5 +130,24 @@ describe('Doacoes', () => {
 
     const html = fixture.nativeElement as HTMLElement;
     expect(html.textContent).toContain('Erro ao listar doações.');
+  });
+
+  it('deve listar apenas doações disponíveis e ocultar cadastro/cancelamento para ONG', () => {
+    const authService = TestBed.inject(AuthService);
+    authService.tipoUsuario.set('ONG');
+
+    fixture.detectChanges();
+
+    const reqDisponiveis = httpMock.expectOne('/api/doacao/disponiveis');
+    expect(reqDisponiveis.request.method).toBe('GET');
+    reqDisponiveis.flush([doacaoExemplo]);
+    fixture.detectChanges();
+
+    const html = fixture.nativeElement as HTMLElement;
+    expect(html.textContent).toContain('Doações Disponíveis');
+    expect(html.textContent).toContain('Arroz integral');
+    expect(html.querySelector('.cadastro-section')).toBeNull();
+    expect(html.querySelector('.filtros')).toBeNull();
+    expect(html.textContent).not.toContain('Cancelar');
   });
 });

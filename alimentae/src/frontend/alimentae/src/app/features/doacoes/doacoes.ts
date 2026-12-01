@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, Input, OnInit, inject, signal } from '@angular/core';
+import { Component, Input, OnInit, computed, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -63,6 +63,7 @@ export class Doacoes implements OnInit {
   ];
 
   protected readonly dataMinima = obterDataHojeIso();
+  protected readonly ehOng = computed(() => this.authService.tipoUsuario() === 'ONG');
 
   protected readonly doacoes = signal<DoacaoResponse[]>([]);
   protected readonly doacao = signal<DoacaoResponse | null>(null);
@@ -86,6 +87,11 @@ export class Doacoes implements OnInit {
   });
 
   ngOnInit(): void {
+    if (this.ehOng()) {
+      this.carregarDisponiveis();
+      return;
+    }
+
     if (this.empresaId) {
       this.empresaIdAtivo.set(this.empresaId);
       this.formulario.patchValue({ empresaId: this.empresaId });
@@ -156,6 +162,10 @@ export class Doacoes implements OnInit {
   }
 
   protected salvar(): void {
+    if (this.ehOng()) {
+      return;
+    }
+
     this.mensagemErro.set('');
     this.mensagemSucesso.set('');
 
@@ -237,6 +247,10 @@ export class Doacoes implements OnInit {
   }
 
   protected cancelarDoacao(id: number): void {
+    if (this.ehOng()) {
+      return;
+    }
+
     const confirmado = window.confirm('Tem certeza de que deseja cancelar esta doação?');
 
     if (!confirmado) {

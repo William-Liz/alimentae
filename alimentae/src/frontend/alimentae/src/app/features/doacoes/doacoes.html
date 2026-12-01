@@ -14,7 +14,8 @@
       </div>
     }
 
-    <section class="cadastro-section">
+    @if (!ehOng()) {
+      <section class="cadastro-section">
       <h2>Cadastrar Doação</h2>
 
       @if (empresaNaoCadastrada()) {
@@ -117,34 +118,37 @@
       </form>
     </section>
 
-    <hr />
+      <hr />
+    }
 
     <section class="listagem-section">
-      <h2>Lista de Doações</h2>
+      <h2>{{ ehOng() ? 'Doações Disponíveis' : 'Lista de Doações' }}</h2>
 
-      <div class="filtros">
-        <button type="button" [class.ativo]="filtroAtual() === 'todas'" (click)="carregarTodas()">
-          Todas
-        </button>
+      @if (!ehOng()) {
+        <div class="filtros">
+          <button type="button" [class.ativo]="filtroAtual() === 'todas'" (click)="carregarTodas()">
+            Todas
+          </button>
 
-        <button
-          type="button"
-          [class.ativo]="filtroAtual() === 'disponiveis'"
-          (click)="carregarDisponiveis()"
-        >
-          Disponíveis
-        </button>
-
-        @if (empresaIdAtivo(); as idEmpresa) {
           <button
             type="button"
-            [class.ativo]="filtroAtual() === 'empresa'"
-            (click)="carregarPorEmpresa(idEmpresa)"
+            [class.ativo]="filtroAtual() === 'disponiveis'"
+            (click)="carregarDisponiveis()"
           >
-            Desta Empresa
+            Disponíveis
           </button>
-        }
-      </div>
+
+          @if (empresaIdAtivo(); as idEmpresa) {
+            <button
+              type="button"
+              [class.ativo]="filtroAtual() === 'empresa'"
+              (click)="carregarPorEmpresa(idEmpresa)"
+            >
+              Desta Empresa
+            </button>
+          }
+        </div>
+      }
 
       @switch (estado()) {
         @case ('carregando') {
@@ -189,7 +193,7 @@
                       <td class="celula-acoes">
                         <button type="button" (click)="buscarPorId(doacao.id)">Detalhes</button>
 
-                        @if (doacao.status !== 'CANCELADA') {
+                        @if (!ehOng() && doacao.status !== 'CANCELADA') {
                           <button
                             type="button"
                             [disabled]="carregando()"
