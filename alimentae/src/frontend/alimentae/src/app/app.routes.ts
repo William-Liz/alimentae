@@ -18,7 +18,7 @@ import { doacaoGuard } from './core/auth/doacao.guard';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'login',
+    redirectTo: 'perfil',
     pathMatch: 'full',
   },
   {
@@ -76,6 +76,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'login',
+    redirectTo: 'perfil',
   },
 ];

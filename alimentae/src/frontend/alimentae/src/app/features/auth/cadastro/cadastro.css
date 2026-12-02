@@ -120,6 +120,8 @@
   padding: 40px 24px;
   box-sizing: border-box;
 
+  background-color: #14594a;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,7 +136,7 @@
 
 .auth-card {
   width: 100%;
-  max-width: 560px;
+  max-width: 480px;
   padding: 36px 44px;
   box-sizing: border-box;
 
