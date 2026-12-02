@@ -29,7 +29,7 @@ export interface DoacaoResponse {
   providedIn: 'root',
 })
 export class DoacaoService {
-  private apiUrl = 'http://localhost:8080/Api/doacao';
+  private apiUrl = 'http://localhost:8080/api/doacao';
 
   constructor(private http: HttpClient) {}
 
