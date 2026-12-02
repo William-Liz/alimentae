@@ -1,0 +1,238 @@
+<div class="doacoes-page">
+  <app-header></app-header>
+
+  <main class="doacoes-content">
+    @if (mensagemSucesso()) {
+      <div class="feedback-message feedback-success" role="status">
+        {{ mensagemSucesso() }}
+      </div>
+    }
+
+    @if (mensagemErro()) {
+      <div class="feedback-message feedback-error" role="alert">
+        {{ mensagemErro() }}
+      </div>
+    }
+
+    @if (!ehOng()) {
+      <section class="cadastro-section">
+      <h2>Cadastrar Doação</h2>
+
+      @if (empresaNaoCadastrada()) {
+        <p class="aviso-empresa">
+          Nenhuma empresa vinculada à sua conta foi encontrada. Cadastre sua empresa ou informe o ID
+          de uma empresa válida.
+        </p>
+      }
+
+      <form [formGroup]="formulario" (ngSubmit)="salvar()">
+        <div>
+          <label for="nomeAlimento">Alimento</label>
+          <input id="nomeAlimento" type="text" maxlength="120" formControlName="nomeAlimento" />
+          @if (
+            formulario.controls.nomeAlimento.touched && formulario.controls.nomeAlimento.invalid
+          ) {
+            <small>Informe o nome do alimento (até 120 caracteres).</small>
+          }
+        </div>
+
+        <div>
+          <label for="descricao">Descrição</label>
+          <textarea id="descricao" maxlength="255" formControlName="descricao"></textarea>
+          @if (formulario.controls.descricao.touched && formulario.controls.descricao.invalid) {
+            <small>A descrição deve ter no máximo 255 caracteres.</small>
+          }
+        </div>
+
+        <div>
+          <label for="quantidade">Quantidade</label>
+          <input
+            id="quantidade"
+            type="number"
+            min="0.01"
+            step="0.01"
+            formControlName="quantidade"
+          />
+          @if (formulario.controls.quantidade.touched && formulario.controls.quantidade.invalid) {
+            <small>Informe uma quantidade maior que zero.</small>
+          }
+        </div>
+
+        <div>
+          <label for="quantidadeDisponivel">Quantidade Disponivel</label>
+          <input
+            id="quantidadeDisponivel"
+            type="number"
+            min="0.01"
+            step="0.01"
+            formControlName="quantidadeDisponivel"
+          />
+          @if (
+            formulario.controls.quantidadeDisponivel.touched &&
+            formulario.controls.quantidadeDisponivel.invalid
+          ) {
+            <small>Informe uma quantidade maior que zero.</small>
+          }
+        </div>
+
+        <div>
+          <label for="unidadeMedida">Unidade de Medida</label>
+          <select id="unidadeMedida" formControlName="unidadeMedida">
+            <option value="" disabled>Selecione uma unidade</option>
+            @for (unidade of unidadesMedida; track unidade.valor) {
+              <option [value]="unidade.valor">{{ unidade.label }}</option>
+            }
+          </select>
+          @if (
+            formulario.controls.unidadeMedida.touched && formulario.controls.unidadeMedida.invalid
+          ) {
+            <small>Selecione a unidade de medida.</small>
+          }
+        </div>
+
+        <div>
+          <label for="validade">Validade</label>
+          <input id="validade" type="date" [min]="dataMinima" formControlName="validade" />
+          @if (formulario.controls.validade.touched && formulario.controls.validade.invalid) {
+            @if (formulario.controls.validade.hasError('validadeExpirada')) {
+              <small>Informe uma data de validade igual ou posterior a hoje.</small>
+            } @else {
+              <small>Informe a data de validade.</small>
+            }
+          }
+        </div>
+
+        @if (!empresaIdAtivo()) {
+          <div>
+            <label for="empresaId">ID da Empresa</label>
+            <input id="empresaId" type="number" min="1" formControlName="empresaId" />
+            @if (formulario.controls.empresaId.touched && formulario.controls.empresaId.invalid) {
+              <small>Informe um ID de empresa válido.</small>
+            }
+          </div>
+        }
+
+        <button type="submit" [disabled]="carregando()">
+          {{ carregando() ? 'Salvando...' : 'Cadastrar Doação' }}
+        </button>
+      </form>
+    </section>
+
+      <hr />
+    }
+
+    <section class="listagem-section">
+      <h2>{{ ehOng() ? 'Doações Disponíveis' : 'Lista de Doações' }}</h2>
+
+      @if (!ehOng()) {
+        <div class="filtros">
+          <button type="button" [class.ativo]="filtroAtual() === 'todas'" (click)="carregarTodas()">
+            Todas
+          </button>
+
+          <button
+            type="button"
+            [class.ativo]="filtroAtual() === 'disponiveis'"
+            (click)="carregarDisponiveis()"
+          >
+            Disponíveis
+          </button>
+
+          @if (empresaIdAtivo(); as idEmpresa) {
+            <button
+              type="button"
+              [class.ativo]="filtroAtual() === 'empresa'"
+              (click)="carregarPorEmpresa(idEmpresa)"
+            >
+              Desta Empresa
+            </button>
+          }
+        </div>
+      }
+
+      @switch (estado()) {
+        @case ('carregando') {
+          <p>Carregando doações...</p>
+        }
+
+        @case ('erro') {
+          <div class="estado-erro">
+            <p>{{ mensagemErro() || 'Não foi possível carregar as doações.' }}</p>
+            <button type="button" (click)="recarregarListagem()">Tentar novamente</button>
+          </div>
+        }
+
+        @case ('visualizacao') {
+          @if (doacoes().length === 0) {
+            <p>Nenhuma doação encontrada.</p>
+          } @else {
+            <div class="tabela-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Alimento</th>
+                    <th>Descrição</th>
+                    <th>Qtd. Total</th>
+                    <th>Qtd. Disponível</th>
+                    <th>Unidade</th>
+                    <th>Validade</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (doacao of doacoes(); track doacao.id) {
+                    <tr>
+                      <td>{{ doacao.nomeAlimento }}</td>
+                      <td>{{ doacao.descricao }}</td>
+                      <td>{{ doacao.quantidade }}</td>
+                      <td>{{ doacao.quantidadeDisponivel }}</td>
+                      <td>{{ doacao.unidadeMedida }}</td>
+                      <td class="celula-nowrap">{{ doacao.validade }}</td>
+                      <td class="celula-nowrap">{{ doacao.status }}</td>
+                      <td class="celula-acoes">
+                        <button type="button" (click)="buscarPorId(doacao.id)">Detalhes</button>
+
+                        @if (!ehOng() && doacao.status !== 'CANCELADA') {
+                          <button
+                            type="button"
+                            [disabled]="carregando()"
+                            (click)="cancelarDoacao(doacao.id)"
+                          >
+                            Cancelar
+                          </button>
+                        }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+      }
+    </section>
+
+    @if (doacao(); as detalhe) {
+      <aside class="detalhe-doacao">
+        <h3>Detalhes da Doação #{{ detalhe.id }}</h3>
+        <p><strong>Alimento:</strong> {{ detalhe.nomeAlimento }}</p>
+        <p><strong>Descrição:</strong> {{ detalhe.descricao }}</p>
+        <p>
+          <strong>Quantidade Total:</strong> {{ detalhe.quantidade }} {{ detalhe.unidadeMedida }}
+        </p>
+        <p>
+          <strong>Quantidade Disponível:</strong> {{ detalhe.quantidadeDisponivel }}
+          {{ detalhe.unidadeMedida }}
+        </p>
+        <p><strong>Validade:</strong> {{ detalhe.validade }}</p>
+        <p><strong>Cadastrada em:</strong> {{ detalhe.dataCadastro }}</p>
+        <p><strong>Status:</strong> {{ detalhe.status }}</p>
+        <p><strong>ID da Empresa:</strong> {{ detalhe.empresaId }}</p>
+        <button type="button" (click)="fecharDetalhe()">Fechar</button>
+      </aside>
+    }
+  </main>
+
+  <app-footer></app-footer>
+</div>

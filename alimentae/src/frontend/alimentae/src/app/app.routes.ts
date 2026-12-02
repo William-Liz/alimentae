@@ -1,4 +1,3 @@
-
 import { Routes } from '@angular/router';
 
 import { Login } from './features/auth/login/login';
@@ -13,6 +12,8 @@ import { Detalhes } from './features/solicitacoes/detalhes/detalhes';
 import { authGuard } from './core/auth/auth.guard';
 import { empresaGuard } from './core/auth/empresa.guard';
 import { ongGuard } from './core/auth/ong.guard';
+import { Doacoes } from './features/doacoes/doacoes';
+import { doacaoGuard } from './core/auth/doacao.guard';
 
 export const routes: Routes = [
   {
@@ -66,6 +67,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     pathMatch: 'full',
     title: 'Solicitações | Alimentaê',
+  },
+  {
+    path: 'doacoes',
+    component: Doacoes,
+    canActivate: [authGuard, doacaoGuard],
+    title: 'Doacao | Alimentaê',
   },
   {
     path: '**',
