@@ -1,0 +1,185 @@
+.detalhes-page {
+    min-height: 100vh;
+    padding: 40px 24px;
+    background-color: var(--color-background);
+}
+
+.cabecalho {
+    max-width: var(--content-width);
+    margin: 0 auto 30px;
+}
+
+.subtitulo {
+    color: var(--color-green-secondary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.cabecalho h1 {
+    color: var(--color-green-primary);
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.descricao {
+    color: var(--color-text-muted);
+    font-size: 15px;
+}
+
+.detalhes-card {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--color-surface);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.detalhes-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.detalhes-cabecalho h2 {
+    color: var(--color-green-primary);
+    font-size: 22px;
+}
+
+.status-badge {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-pendente {
+    background-color: #fff2d6;
+    color: #94620b;
+}
+
+.status-aprovada {
+    background-color: #e6f2e3;
+    color: #34723b;
+}
+
+.status-recusada {
+    background-color: #fce9e6;
+    color: #bd4334;
+}
+
+.status-cancelada {
+    background-color: #eeeeee;
+    color: #626b66;
+}
+
+.status-concluida {
+    background-color: #e4eff7;
+    color: #28668c;
+}
+
+.informacoes {
+    padding: 22px 0;
+    border-top: 1px solid #eeeeea;
+}
+
+.informacoes h3 {
+    margin-bottom: 18px;
+    color: var(--color-green-primary);
+    font-size: 18px;
+}
+
+.informacoes p {
+    margin-bottom: 13px;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.informacoes strong {
+    color: var(--color-green-primary);
+}
+
+.erro {
+    text-align: center;
+}
+
+.erro h2 {
+    margin-bottom: 12px;
+    color: #bd4334;
+}
+
+.erro p {
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 600px) {
+
+    .detalhes-page {
+        padding: 25px 15px;
+    }
+
+    .cabecalho h1 {
+        font-size: 29px;
+    }
+
+    .detalhes-card {
+        padding: 20px;
+    }
+
+    .detalhes-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .acoes {
+        flex-direction: column;
+    }
+
+    .acoes button {
+        width: 100%;
+    }
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eeeeea;
+}
+
+.acoes button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-green-primary);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.acoes button:hover:not(:disabled){
+    background-color: var(--color-green-secondary);
+}
+
+.acoes button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mensagem-sucesso {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #e6f2e3;
+    color: #34723b;
+    font-size: 14px;
+}

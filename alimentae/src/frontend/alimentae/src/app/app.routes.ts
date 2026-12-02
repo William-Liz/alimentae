@@ -8,6 +8,7 @@ import { Empresas } from './features/empresas/empresas';
 import { Ongs } from './features/ongs/ongs';
 import { Lista } from './features/solicitacoes/lista/lista';
 import { Cadastro as CadastroSolicitacao } from './features/solicitacoes/cadastro/cadastro';
+import { Detalhes } from './features/solicitacoes/detalhes/detalhes';
 
 import { authGuard } from './core/auth/auth.guard';
 import { empresaGuard } from './core/auth/empresa.guard';
@@ -52,6 +53,12 @@ export const routes: Routes = [
     component: CadastroSolicitacao,
     canActivate: [authGuard, ongGuard],
     title: 'Nova solicitação | Alimentaê',
+  },
+  {
+    path: 'solicitacoes/:id',
+    component: Detalhes,
+    canActivate: [authGuard],
+    title: 'Detalhes da solicitação | Alimentaê',
   },
   {
     path: 'solicitacoes',
