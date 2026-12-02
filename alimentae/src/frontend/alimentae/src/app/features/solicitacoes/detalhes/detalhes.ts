@@ -40,6 +40,8 @@ export class Detalhes implements OnInit {
 
   protected readonly enviando = signal(false);
 
+  protected readonly erroCarregamento = signal('');
+
   ngOnInit(): void {
     this.carregarDetalhes();
   }
@@ -49,12 +51,12 @@ export class Detalhes implements OnInit {
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
     if (!Number.isInteger(id) || id <= 0) {
-      this.mensagemErro.set('ID da solicitação inválido.');
+      this.erroCarregamento.set('ID da solicitação inválido.');
       return;
     }
 
     this.carregando.set(true);
-    this.mensagemErro.set('');
+    this.erroCarregamento.set('');
 
     this.solicitacaoService.buscarPorId(id).subscribe({
 
@@ -67,7 +69,7 @@ export class Detalhes implements OnInit {
       error: (erro) => {
         console.error('Erro ao buscar solicitação:', erro);
 
-        this.mensagemErro.set('Não foi possível carregar a solicitação.');
+        this.erroCarregamento.set('Não foi possível carregar a solicitação.');
 
         this.carregando.set(false);
       }
@@ -86,7 +88,7 @@ export class Detalhes implements OnInit {
       error: (erro) => {
         console.error('Erro ao buscar doação:', erro);
 
-        this.mensagemErro.set(
+        this.erroCarregamento.set(
           'Não foi possível carregar os dados da doação.'
         );
 

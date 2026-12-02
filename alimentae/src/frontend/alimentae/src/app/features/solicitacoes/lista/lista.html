@@ -104,6 +104,7 @@
                             <th>Quantidade</th>
                             <th>Data</th>
                             <th>Status</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
 
@@ -140,6 +141,12 @@
                                             {{ rotuloStatus(solicitacao.status) }}
 
                                         </span>
+                                    </td>
+                                    
+                                    <td>
+                                        <a [routerLink]="['/solicitacoes', solicitacao.id]">
+                                            Ver detalhes
+                                        </a>
                                     </td>
                                 </tr>
                              }

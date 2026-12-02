@@ -18,15 +18,18 @@
         @if (carregando()) {
 
             <p>Carregando doações disponíveis...</p>
-        } @else if (doacoes().length === 0) {
 
-            <p>Nenhuma doação disponível no momento.</p>
+        } @else if (mensagemErro() && doacoes().length === 0) {
 
-            @if (mensagemErro()) {
                 <p class="mensagem-erro">{{ mensagemErro() }}</p>
 
                 <button type="button" (click)="carregarDoacoes()">Tentar novamente</button>
-            }
+                
+        } @else if (doacoes().length === 0) {
+
+                <p>Nenhuma doação disponível no momento.</p>
+
+            
         } @else {
 
             <div class="campo">

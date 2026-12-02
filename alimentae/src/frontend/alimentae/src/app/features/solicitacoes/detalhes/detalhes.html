@@ -17,11 +17,11 @@
         <section class="detalhes-card">
             <p>Carregando informações...</p>
         </section>
-    } @else if (mensagemErro()) {
+    } @else if (erroCarregamento()) {
 
         <section class="detalhes-card erro">
             <h2>Não foi possível carregar os detalhes</h2>
-            <p>{{ mensagemErro() }}</p>
+            <p>{{ erroCarregamento() }}</p>
         </section>
     } @else if (solicitacao() && doacao()) {
 
@@ -92,7 +92,11 @@
 
            @if (mensagemSucesso()) {
             <p class="mensagem-sucesso">{{ mensagemSucesso() }}</p>
-           } 
+           }
+           
+           @if (mensagemErro()) {
+            <p class="mensagem-erro">{{ mensagemErro() }}</p>
+           }
 
            @if (tipoUsuario() === 'EMPRESA' && solicitacao()?.status === 'PENDENTE') {
             <div class="acoes">

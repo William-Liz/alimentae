@@ -73,6 +73,8 @@
 .campo select:focus,
 .campo input:focus {
     border-color: var(--color-green-secondary);
+    outline: 2px solid rgba(81, 129, 65, 0.15);
+    outline-offset: 1px;
 }
 
 .formulario-card button {

@@ -70,6 +70,10 @@ export class Cadastro implements OnInit {
 
   protected cadastrar(): void{
 
+    if (this.enviando()){
+      return;
+    }
+
     this.mensagemErro.set('');
     this.mensagemSucesso.set('');
 

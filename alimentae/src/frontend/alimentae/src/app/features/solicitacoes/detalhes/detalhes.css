@@ -170,6 +170,11 @@
     background-color: var(--color-green-secondary);
 }
 
+.acoes button:focus-visible {
+    outline: 2px solid var(--color-orange-primary);
+    outline-offset: 3px;
+}
+
 .acoes button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
@@ -181,5 +186,14 @@
     border-radius: 8px;
     background-color: #e6f2e3;
     color: #34723b;
+    font-size: 14px;
+}
+
+.mensagem-erro {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #fce9e6;
+    color: #bd4334;
     font-size: 14px;
 }

@@ -3,9 +3,10 @@ import { Component, inject, signal, OnInit, computed } from '@angular/core';
 import { SolicitacaoService, SolicitacaoResponse } from '../../../services/solicitacao';
 
 import { DatePipe, DecimalPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [DatePipe, DecimalPipe],
+  imports: [DatePipe, DecimalPipe, RouterLink],
   selector: 'app-lista',
   styleUrl: './lista.css',
   templateUrl: './lista.html',
