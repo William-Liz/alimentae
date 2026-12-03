@@ -1,0 +1,125 @@
+.cadastro-page {
+    min-height: 100vh;
+    padding: 40px 24px;
+    background-color: var(--color-background);
+}
+
+.cadastro-page > .cabecalho {
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+.cabecalho {
+    margin-bottom: 30px;
+}
+
+.subtitulo {
+    color: var(--color-green-secondary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.cabecalho h1 {
+    color: var(--color-green-primary);
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.descricao {
+    color: var(--color-text-muted);
+    font-size: 15px;
+}
+
+.formulario-card {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--color-surface);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.formulario-card h2 {
+    color: var(--color-green-primary);
+    margin-bottom: 25px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.campo label {
+    color: var(--color-green-primary);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo select,
+.campo input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #deded5;
+    border-radius: 8px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.campo select:focus,
+.campo input:focus {
+    border-color: var(--color-green-secondary);
+    outline: 2px solid rgba(81, 129, 65, 0.15);
+    outline-offset: 1px;
+}
+
+.formulario-card button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    background-color: var(--color-green-primary);
+    color: var(--color-surface);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.formulario-card button:hover {
+    background-color: var(--color-green-secondary);
+}
+
+.formulario-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mensagem-erro {
+    margin-bottom: 15px;
+    color: #bd4334;
+    font-size: 14px;
+}
+
+.mensagem-sucesso {
+    margin-bottom: 15px;
+    color: #34723b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .cadastro-page {
+        padding: 25px 15px;
+    }
+
+    .cabecalho h1 {
+        font-size: 29px;
+    }
+
+    .formulario-card {
+        padding: 20px;
+    }
+}

@@ -5,6 +5,9 @@ import { Cadastro } from './features/auth/cadastro/cadastro';
 import { Perfil } from './features/perfil/perfil';
 import { Empresas } from './features/empresas/empresas';
 import { Ongs } from './features/ongs/ongs';
+import { Lista } from './features/solicitacoes/lista/lista';
+import { Cadastro as CadastroSolicitacao } from './features/solicitacoes/cadastro/cadastro';
+import { Detalhes } from './features/solicitacoes/detalhes/detalhes';
 
 import { authGuard } from './core/auth/auth.guard';
 import { empresaGuard } from './core/auth/empresa.guard';
@@ -15,7 +18,7 @@ import { doacaoGuard } from './core/auth/doacao.guard';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'login',
+    redirectTo: 'perfil',
     pathMatch: 'full',
   },
   {
@@ -47,6 +50,25 @@ export const routes: Routes = [
     title: 'Minha ONG | Alimentaê',
   },
   {
+    path: 'solicitacoes/cadastro',
+    component: CadastroSolicitacao,
+    canActivate: [authGuard, ongGuard],
+    title: 'Nova solicitação | Alimentaê',
+  },
+  {
+    path: 'solicitacoes/:id',
+    component: Detalhes,
+    canActivate: [authGuard],
+    title: 'Detalhes da solicitação | Alimentaê',
+  },
+  {
+    path: 'solicitacoes',
+    component: Lista,
+    canActivate: [authGuard],
+    pathMatch: 'full',
+    title: 'Solicitações | Alimentaê',
+  },
+  {
     path: 'doacoes',
     component: Doacoes,
     canActivate: [authGuard, doacaoGuard],
@@ -54,6 +76,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'login',
+    redirectTo: 'perfil',
   },
 ];

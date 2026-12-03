@@ -1,0 +1,147 @@
+<main class="detalhes-page">
+
+    <section class="cabecalho">
+
+        <p class="subtitulo">GESTÃO DE SOLICITAÇÕES</p>
+
+        <h1>Detalhes da solicitação</h1>
+
+        <p class="descricao">
+            Consulte as informações da solicitação e da doação.
+        </p>
+
+    </section>
+
+    @if (carregando()) {
+
+        <section class="detalhes-card">
+            <p>Carregando informações...</p>
+        </section>
+    } @else if (erroCarregamento()) {
+
+        <section class="detalhes-card erro">
+            <h2>Não foi possível carregar os detalhes</h2>
+            <p>{{ erroCarregamento() }}</p>
+        </section>
+    } @else if (solicitacao() && doacao()) {
+
+        <section class="detalhes-card">
+
+            <div class="detalhes-cabecalho">
+
+                <h2>Solicitação #{{ solicitacao()?.id }}</h2>
+
+                <span [class]="'status-badge status-' + solicitacao()?.status?.toLowerCase()">
+
+                    {{ solicitacao()?.status }}
+
+                </span>
+            </div>
+
+            <div class="informacoes">
+
+                <h3>Informações da doação</h3>
+
+                <p>
+                    <strong>Alimento:</strong>
+                    {{ doacao()?.nomeAlimento }}
+                </p>
+
+                <p>
+                    <strong>Descrição:</strong>
+                    {{ doacao()?.descricao }}
+                </p>
+
+                <p>
+                    <strong>Quantidade disponível:</strong>
+                    {{ doacao()?.quantidadeDisponivel | number: '1.0-2' }}
+                    {{ doacao()?.unidadeMedida }}
+                </p>
+
+                <p>
+                    <strong>Validade:</strong>
+                    {{ doacao()?.validade | date: 'dd/MM/yyyy' }}
+                </p>
+            </div>
+
+            <div class="informacoes">
+
+                <h3>Informações da solicitação</h3>
+
+                <p>
+                    <strong>Identificação:</strong>
+                    #{{ solicitacao()?.id }}
+                </p>
+
+                <p>
+                    <strong>Quantidade solicitada:</strong>
+                    {{ solicitacao()?.quantidadeSolicitada | number:'1.0-2' }}
+                    {{ doacao()?.unidadeMedida }}
+                </p>
+
+                <p>
+                    <strong>Data da solicitação:</strong>
+                    {{ solicitacao()?.dataSolicitacao | date:'dd/MM/yyyy HH:mm' }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ solicitacao()?.status }}
+                </p>
+            </div>
+
+           @if (mensagemSucesso()) {
+            <p class="mensagem-sucesso">{{ mensagemSucesso() }}</p>
+           }
+           
+           @if (mensagemErro()) {
+            <p class="mensagem-erro">{{ mensagemErro() }}</p>
+           }
+
+           @if (tipoUsuario() === 'EMPRESA' && solicitacao()?.status === 'PENDENTE') {
+            <div class="acoes">
+                <button 
+                     type="button"
+                     (click)="aprovar()"
+                     [disabled]="enviando()">
+                     Aprovar
+                    </button>
+
+                 <button 
+                     type="button"
+                     (click)="recusar()"
+                     [disabled]="enviando()">
+                     Recusar
+                    </button>   
+            </div>
+           }
+
+           @if (tipoUsuario() === 'ONG' && solicitacao()?.status === 'PENDENTE') {
+            <div class="acoes">
+
+                <button 
+                     type="button"
+                     (click)="cancelar()"
+                     [disabled]="enviando()">
+                     Cancelar solicitação
+                    </button>
+            </div>
+           }
+
+           @if (tipoUsuario() === 'ONG' && solicitacao()?.status === 'APROVADA') {
+            <div class="acoes">
+                <button 
+                     type="button"
+                     (click)="concluir()"
+                     [disabled]="enviando()">
+                     Concluir solicitação
+                    </button>
+            </div>
+           }
+
+           @if (enviando()) {
+            <p>Atualizando solicitação...</p>
+           }
+        </section>
+    }
+</main>
