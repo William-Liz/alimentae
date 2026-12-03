@@ -1,14 +1,37 @@
 
 <header>
-  
+    
     <img src="Logo.ico" alt="Logo" class="logo">
- 
+    
+    
     <h1>Alimenta<span>ê</span></h1>
- 
-    <nav>
-       
-            <a href="/">Home</a>
-            <a href="/contact">Contact</a>
-        
-    </nav> 
+
+  <nav>
+    
+    @if (paginaAtual === '/perfil') {
+    <a routerLink="/">Home</a>
+    <a routerLink="/login">Sair da conta</a>
+    
+  } @else if (paginaAtual === '/empresas') {
+      <a routerLink="/">Home</a>
+      <a routerLink="/doacoes"> Doações</a>
+      <a routerLink="/perfil">Meu perfil</a>
+      <a routerLink="/login">sair</a>
+      
+      
+    } @else if (paginaAtual === '/ongs') {
+      <a routerLink="/">Home</a>
+      <a routerLink="/solicitacoes">Solicitações</a>
+      <a routerLink="/perfil">Meu perfil</a>
+      <a routerLink="/login">sair</a>
+      
+    } @else if (paginaAtual === '/doacoes') {
+      <a routerLink="/empresas">Home</a>
+      <a routerLink="/perfil">Meu perfil</a>
+      <a routerLink="/login">sair</a>
+    }
+
+    <a href='#contatos'>Contact</a>
+  </nav>
+
 </header>
