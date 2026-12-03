@@ -35,17 +35,15 @@ nav {
     justify-content: flex-end;
     align-items: center;
     padding-right: 25px;
-    gap: 30px;
+    gap: 20px;
 }  
   ul {
     list-style: none;
     display: flex;
     justify-content: flex-end;
-    gap: 30px;
+    gap: 0px;
 
 }
-
- 
  
 a {
   font-family: 'Fredoka', cursive;
@@ -54,9 +52,13 @@ a {
     padding: 10px 20px;
     border-radius: 50px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  
-  color: white;
+    color: white;
+    display: inline-flex;
     text-decoration: none;
     font-weight: bold;
+     user-select: none;
+     cursor: pointer;
+
 }
 
   a:hover {
@@ -93,7 +95,4 @@ a {
         gap: 30px;
     }
 
-    li {
-        font-size: 14px;
-    }
 }

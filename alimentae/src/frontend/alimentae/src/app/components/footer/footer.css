@@ -1,8 +1,22 @@
-footer{
+footer {
     background-color: #f5ad1b;
     color: #14594a;
     text-align: center;
     padding: 1rem;
     bottom: 0;
-    width: 100%;    
+    width: 100%;
+    position: relative;
+}
+
+footer p:first-child {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.num, .email {
+    text-align: end;
 }
