@@ -14,18 +14,23 @@
     
   } @else if (paginaAtual === '/empresas') {
       <a routerLink="/">Home</a>
+      <a routerLink="/doacoes"> Doações</a>
       <a routerLink="/perfil">Meu perfil</a>
       <a routerLink="/login">sair</a>
       
+      
     } @else if (paginaAtual === '/ongs') {
       <a routerLink="/">Home</a>
+      <a routerLink="/solicitacoes">Solicitações</a>
       <a routerLink="/perfil">Meu perfil</a>
       <a routerLink="/login">sair</a>
       
     } @else if (paginaAtual === '/doacoes') {
-      <a routerLink="/">Home</a>
+      <a routerLink="/empresas">Home</a>
       <a routerLink="/perfil">Meu perfil</a>
+      <a routerLink="/login">sair</a>
     }
+
     <a href='#contatos'>Contact</a>
   </nav>
 
